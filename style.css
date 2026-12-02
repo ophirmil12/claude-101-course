@@ -21,6 +21,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
   margin: 0;
@@ -177,6 +178,95 @@ button:disabled { opacity: 0.6; cursor: default; }
   font: inherit;
 }
 .ask-form .send { justify-self: start; }
+
+/* Collapsible lecture cards */
+details.lecture > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+details.lecture > summary::-webkit-details-marker { display: none; }
+details.lecture > summary::after {
+  content: "";
+  margin-left: auto;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform .2s;
+  flex-shrink: 0;
+}
+details.lecture[open] > summary::after { transform: rotate(-135deg); }
+details.lecture > summary h2 { margin: 0; }
+details.lecture[open] > summary { margin-bottom: 8px; }
+
+/* Scheduled vote (Lecture 4 topic) */
+.vote { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); display: grid; gap: 12px; }
+.vote[hidden] { display: none; }
+.vote h3 { margin: 0; }
+.vote-name { display: grid; gap: 4px; font-weight: 600; max-width: 320px; }
+.vote input[type="text"] {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-weight: normal;
+}
+.vote fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; }
+.vote legend { font-weight: 600; margin-bottom: 6px; }
+.choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  cursor: pointer;
+  width: fit-content;
+  min-width: 260px;
+}
+.choice:hover, .choice:has(input:checked) { border-color: var(--accent); }
+.choice::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--header);
+  color: #fff;
+  font-size: 0.85rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s;
+  z-index: 2;
+}
+.choice:hover::after, .choice:focus-within::after { opacity: 1; }
+.vote .other-text { max-width: 320px; }
+.vote .send { justify-self: start; }
+/* Phones and narrow screens: no hover, so show the details under each option */
+@media (hover: none), (max-width: 640px) {
+  .choice { flex-wrap: wrap; min-width: 0; width: 100%; }
+  .choice::after {
+    position: static;
+    transform: none;
+    opacity: 1;
+    white-space: normal;
+    background: none;
+    color: var(--muted);
+    padding: 0 0 0 24px;
+    flex-basis: 100%;
+  }
+}
 
 .lecture h3 { margin: 20px 0 4px; font-size: 1.05rem; }
 

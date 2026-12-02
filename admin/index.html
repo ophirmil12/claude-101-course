@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Claude 101 - Admin</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .status { font-size: 0.8rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--border); }
+    .status.live { color: #16a34a; border-color: #16a34a; }
+    .status.scheduled { color: #d97706; border-color: #d97706; }
+    .status.off { color: var(--muted); }
+    .preview-card .from { font-size: 0.85rem; color: var(--muted); margin: 0; }
+    .preview-card .poll, .preview-card .ask, .preview-card .vote { border-top: 0; margin-top: 8px; padding-top: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    td.value { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .q-btn { margin: 4px 4px 0 0; }
+    .q-btn.active { border-color: var(--accent); font-weight: 600; }
+    .danger { background: transparent; color: #dc2626; border-color: #dc2626; }
+    .x { padding: 2px 8px; font-size: 0.8rem; }
+    .table-wrap { overflow-x: auto; }
+  </style>
+</head>
+<body data-no-auto-init="1">
+  <header class="site-header">
+    <div class="wrap">
+      <div>
+        <h1>Claude 101 - Admin</h1>
+        <p class="subtitle">Preview every question and manage the answers. <a href="../" style="color:#fff">Back to the site</a></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <details class="lecture" open>
+      <summary><h2>Answers</h2></summary>
+      <div class="row">
+        <p class="widget-note" id="status">Loading...</p>
+        <label class="widget-note"><input type="checkbox" id="auto" checked> Auto-refresh every 5 s</label>
+      </div>
+      <div id="questions"></div>
+      <div id="detail" hidden>
+        <div class="row" style="margin-top:16px">
+          <h3 id="q-title" style="margin:0"></h3>
+          <button class="opt danger" id="clear" type="button">Delete all answers</button>
+        </div>
+        <div id="summary" class="poll-box" style="display:block"></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Time</th><th>Name</th><th>Answer</th><th></th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="lecture" open>
+      <summary><h2>Preview</h2></summary>
+      <p>Every question on the site, as students see it - including hidden and scheduled ones. Nothing you do here is sent.</p>
+      <div id="previews"><p class="widget-note">Loading...</p></div>
+    </details>
+  </main>
+
+  <script src="../responses.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    let current = "";
+
+    function el(tag, attrs, text) {
+      const n = document.createElement(tag);
+      Object.entries(attrs || {}).forEach(([k, v]) => n.setAttribute(k, v));
+      if (text !== undefined) n.textContent = text;
+      return n;
+    }
+
+    async function api(path, opts) {
+      const res = await fetch(API + path, opts);
+      if (!res.ok) throw new Error("Request failed (" + res.status + ")");
+      return res.json();
+    }
+
+    // ---------- Preview: read the live index.html and show every question ----------
+    async function loadPreviews() {
+      const html = await (await fetch("../index.html", { cache: "no-store" })).text();
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const box = $("previews");
+      box.replaceChildren();
+      const widgets = doc.querySelectorAll(".vote[data-question], .poll[data-question], .ask[data-question]");
+      if (!widgets.length) { box.append(el("p", { class: "widget-note" }, "No questions on the site.")); return; }
+
+      widgets.forEach(w => {
+        const card = el("div", { class: "lecture preview-card" });
+        const section = w.closest("details, section");
+        const where = section ? (section.querySelector("h2") || {}).textContent || section.id : "";
+        const hiddenSection = !!w.closest("[hidden]:not(.vote)");
+        const opens = w.dataset.opens ? new Date(w.dataset.opens) : null;
+
+        let status = ["live", "Live"];
+        if (hiddenSection) status = ["off", "Hidden on the site"];
+        else if (opens && Date.now() < opens) status = ["scheduled", "Opens " + opens.toLocaleString("en-GB", { dateStyle: "short", timeStyle: "short" })];
+
+        const head = el("div", { class: "row" });
+        head.append(el("p", { class: "from" }, `${where.trim()}  ·  id: ${w.dataset.question}`), el("span", { class: "status " + status[0] }, status[1]));
+        const clone = document.importNode(w, true);
+        clone.hidden = false;
+        card.append(head, clone);
+        box.append(card);
+      });
+      Claude101.init(box, { preview: true });
+    }
+
+    // ---------- Manage answers ----------
+    async function loadQuestions() {
+      const data = await api("/questions");
+      const box = $("questions");
+      box.replaceChildren();
+      if (!data.questions.length) { box.append(el("p", { class: "widget-note" }, "No answers yet.")); return; }
+      data.questions.forEach(q => {
+        const b = el("button", { type: "button", class: "opt q-btn" + (q.question === current ? " active" : "") }, `${q.question} (${q.kind}, ${q.count})`);
+        b.onclick = () => { current = q.question; refresh(); };
+        box.append(b);
+      });
+    }
+
+    async function loadDetail() {
+      if (!current) { $("detail").hidden = true; return; }
+      const data = await api("/responses/" + current);
+      $("detail").hidden = false;
+      $("q-title").textContent = current;
+
+      const counts = {};
+      data.responses.filter(r => r.kind === "poll").forEach(r => counts[r.value] = (counts[r.value] || 0) + 1);
+      const summary = $("summary");
+      summary.replaceChildren();
+      const total = Object.values(counts).reduce((a, b) => a + b, 0);
+      Object.entries(counts).sort((a, b) => b[1] - a[1]).forEach(([v, n]) => {
+        const row = el("div", { class: "bar-row" });
+        const track = el("div", { class: "bar-track" });
+        const fill = el("div", { class: "bar-fill" });
+        fill.style.width = Math.round(n / total * 100) + "%";
+        track.append(fill);
+        row.append(el("div", { class: "bar-label" }, v), track, el("div", { class: "bar-count" }, String(n)));
+        summary.append(row);
+      });
+      summary.append(el("p", { class: "widget-note" }, `${data.responses.length} answers`));
+
+      const tbody = $("rows");
+      tbody.replaceChildren();
+      data.responses.forEach(r => {
+        const tr = el("tr");
+        const del = el("button", { type: "button", class: "opt danger x", title: "Delete this answer" }, "✕");
+        del.onclick = async () => {
+          if (!confirm("Delete this answer?")) return;
+          await api("/response/" + r.id, { method: "DELETE" });
+          refresh();
+        };
+        const td = el("td");
+        td.append(del);
+        tr.append(el("td", {}, new Date(r.created_at).toLocaleString("en-GB")), el("td", {}, r.name || "-"), el("td", { class: "value" }, r.value), td);
+        tbody.append(tr);
+      });
+    }
+
+    async function refresh() {
+      try {
+        await loadQuestions();
+        await loadDetail();
+        $("status").textContent = "Updated " + new Date().toLocaleTimeString("en-GB");
+      } catch (e) {
+        $("status").textContent = e.message;
+      }
+    }
+
+    $("clear").onclick = async () => {
+      if (!current || !confirm(`Delete ALL answers to "${current}"? This cannot be undone.`)) return;
+      await api("/responses/" + current, { method: "DELETE" });
+      current = "";
+      refresh();
+    };
+
+    setInterval(() => { if ($("auto").checked) refresh(); }, 5000);
+    refresh();
+    loadPreviews().catch(() => { $("previews").textContent = "Could not load the site to preview it."; });
+  </script>
+</body>
+</html>

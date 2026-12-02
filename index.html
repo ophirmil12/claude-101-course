@@ -24,14 +24,14 @@
     <a href="#l2">Lecture 2</a>
     <a href="#l3">Lecture 3</a>
     <a href="#l4">Lecture 4</a>
-    <a href="#class">Class questions</a>
+    <a href="#class" hidden>Class questions</a>
     <a href="#more" class="highlight">More to learn</a>
   </nav>
 
   <main class="wrap">
 
-    <section id="l0" class="lecture done">
-      <h2><span class="num">0</span> Installations <span class="badge">Done</span></h2>
+    <details id="l0" class="lecture done">
+      <summary><h2><span class="num">0</span> Installations <span class="badge">Done</span></h2></summary>
       <p>Getting set up before the first class.</p>
       <div class="video">
         <iframe src="https://www.youtube-nocookie.com/embed/-oI8KXLLppg"
@@ -42,10 +42,10 @@
       <ul class="materials">
         <li><a href="https://youtu.be/-oI8KXLLppg" target="_blank" rel="noopener">Watch on YouTube</a></li>
       </ul>
-    </section>
+    </details>
 
-    <section id="l1" class="lecture">
-      <h2><span class="num">1</span> Basics</h2>
+    <details id="l1" class="lecture" open>
+      <summary><h2><span class="num">1</span> Basics</h2></summary>
       <p>The Claude Desktop screen, adding folders, what Claude can and can't do, writing a good prompt, and when to start a new chat.</p>
       <ul class="materials">
         <li><a href="lectures/l1/L1-Basics.pdf" target="_blank" rel="noopener">Presentation (PDF)</a></li>
@@ -68,39 +68,60 @@ Expectations: SI units, clear labels in English, a clean simple layout.
 Test it with L = 6 m, w = 10 kN/m, E = 210 GPa, I = 8356 cm^4 (IPE 300), L/250
 and tell me the results.</pre>
       </div>
-    </section>
+    </details>
 
-    <section id="l2" class="lecture">
-      <h2><span class="num">2</span> Routines and Security</h2>
+    <details id="l2" class="lecture">
+      <summary><h2><span class="num">2</span> Routines and Security</h2></summary>
       <p>Markdown, projects and skills; prompt injection and protecting office data; permissions and connectors; catching mistakes and cognitive debt.</p>
       <ul class="materials">
         <li><a href="lectures/l2/L2-Routines-and-Security.pdf" target="_blank" rel="noopener">Presentation (PDF)</a></li>
       </ul>
-    </section>
+    </details>
 
-    <section id="l3" class="lecture upcoming">
-      <h2><span class="num">3</span> Skills, Models and Effort?</h2>
+    <details id="l3" class="lecture upcoming">
+      <summary><h2><span class="num">3</span> Skills, Models and Effort?</h2></summary>
       <p>Topic not final yet. Materials will be added after the lecture.</p>
-    </section>
 
-    <section id="l4" class="lecture upcoming">
-      <h2><span class="num">4</span> To be announced</h2>
+      <!-- Appears on 24.12.2026 at 16:15 Israel time (also enforced by the Worker) -->
+      <form class="vote" data-question="l4-topic" data-opens="2026-12-24T16:15:00+02:00" hidden>
+        <h3>Choosing the Lecture 4 topic</h3>
+        <label class="vote-name">Your name
+          <input type="text" name="name" maxlength="80" required autocomplete="name">
+        </label>
+        <fieldset>
+          <legend>Pick one (hover over an option for details)</legend>
+          <label class="choice" data-tip="Workers showing things they used Claude for"><input type="radio" name="choice" value="Show and tell" required> Show and tell</label>
+          <label class="choice" data-tip="Making a public GitHub Page"><input type="radio" name="choice" value="How to deploy a website"> How to deploy a website</label>
+          <label class="choice" data-tip="How AI works"><input type="radio" name="choice" value="AI - behind the scenes"> AI - behind the scenes</label>
+          <label class="choice" data-tip="Deploying, use-cases, coordinating"><input type="radio" name="choice" value="Sub-agents"> Sub-agents</label>
+          <label class="choice" data-tip="Suggest your own topic"><input type="radio" name="choice" value="Other"> Other</label>
+          <input type="text" name="other" class="other-text" maxlength="300" placeholder="Your topic" aria-label="Your topic" hidden>
+        </fieldset>
+        <button type="submit" class="send">Vote</button>
+        <p class="widget-note" role="status"></p>
+        <div class="poll-box"></div>
+      </form>
+    </details>
+
+    <details id="l4" class="lecture upcoming">
+      <summary><h2><span class="num">4</span> To be announced</h2></summary>
       <p>Materials will be added after the lecture.</p>
-    </section>
+    </details>
 
-    <section id="class" class="lecture">
-      <h2>Class questions</h2>
+    <!-- Hidden for now: show at the end of Lecture 2 by removing "hidden" here and on the nav link -->
+    <details id="class" class="lecture" open hidden>
+      <summary><h2>Class questions</h2></summary>
       <p>Answers are anonymous unless you add your name.</p>
       <div class="poll" data-question="comfort-so-far"
            data-options="Very comfortable|Getting there|Still unsure|Lost">How comfortable do you feel using Claude so far?</div>
       <div class="ask" data-question="wishlist">What would you like to learn in the next lectures?</div>
-    </section>
+    </details>
 
-    <section id="more" class="lecture highlight">
-      <h2>More to learn</h2>
+    <details id="more" class="lecture highlight" open>
+      <summary><h2>More to learn</h2></summary>
       <p>The full Hebrew University AI coding course, with videos and extra material.</p>
       <a class="cta" href="https://aicode-huji.pages.dev/" target="_blank" rel="noopener">HUJI AICODE course site →</a>
-    </section>
+    </details>
 
   </main>
 
@@ -119,6 +140,14 @@ and tell me the results.</pre>
         });
       });
     });
+
+    // Open a collapsed lecture when it is linked to (top buttons or #l3 in the URL)
+    function openFromHash() {
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      if (target && target.tagName === 'DETAILS') target.open = true;
+    }
+    window.addEventListener('hashchange', openFromHash);
+    openFromHash();
   </script>
 </body>
 </html>

@@ -14,7 +14,10 @@ Add to any section of `index.html`:
 ```
 
 Question ids: lowercase letters, digits and dashes; use a new id for each new question.
-Read answers at `admin.html` with the admin key (`CLAUDE101_ADMIN_KEY` in the local `.env`, not committed).
+A vote with a name, choices with hover details and an "Other" box: see the `<form class="vote">` in Lecture 3.
+`data-opens` hides it until that time; also add the id to `OPENS` in `worker/src/index.js` so early votes are rejected.
+
+Preview every question and manage answers at `/admin/` (no password - anyone with the link can read and delete answers).
 
 Answers are stored by a Cloudflare Worker + D1 database (`worker/`). To redeploy it:
 
