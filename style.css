@@ -122,6 +122,23 @@ body {
 }
 .toc a.done { color: var(--muted); }
 
+/* Highlighted card (HUJI AICODE) */
+.lecture.highlight {
+  border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--card));
+}
+.cta {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.cta:hover { filter: brightness(1.1); }
+.toc a.highlight { border-color: var(--accent); color: var(--accent); }
+
 .lecture h3 { margin: 20px 0 4px; font-size: 1.05rem; }
 
 .prompt {
