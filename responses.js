@@ -25,32 +25,43 @@ function el(tag, attrs, text) {
   return node;
 }
 
+// value may be a string, or an array of strings (several choices in one vote)
 async function send(question, kind, value, name) {
+  const payload = Array.isArray(value) ? { question, kind, values: value, name } : { question, kind, value, name };
   const res = await fetch(API + "/respond", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ question, kind, value, name }),
+    body: JSON.stringify(payload),
   });
   if (!res.ok) throw new Error("failed");
 }
 
+// mine: the viewer's own choice(s) - a string or an array
 async function showResults(box, question, options, mine) {
   const res = await fetch(API + "/results/" + question);
   const data = await res.json();
   const counts = Object.fromEntries(data.results.map(r => [r.value, r.count]));
-  const votes = data.results.reduce((s, r) => s + r.count, 0);
+  const voters = data.voters || 0;
+  const picked = new Set([].concat(mine || []));
   box.replaceChildren();
   options.forEach(opt => {
     const n = counts[opt] || 0;
-    const row = el("div", { class: "bar-row" + (opt === mine ? " mine" : "") });
+    const isMine = picked.has(opt);
+    const row = el("div", { class: "bar-row" + (isMine ? " mine" : "") });
     const track = el("div", { class: "bar-track" });
     const fill = el("div", { class: "bar-fill" });
-    fill.style.width = Math.round((n / (votes || 1)) * 100) + "%";
+    fill.style.width = Math.round((n / (voters || 1)) * 100) + "%";
     track.append(fill);
-    row.append(el("div", { class: "bar-label" }, opt + (opt === mine ? "  (your vote)" : "")), track, el("div", { class: "bar-count" }, String(n)));
+    row.append(el("div", { class: "bar-label" }, opt + (isMine ? "  (your vote)" : "")), track, el("div", { class: "bar-count" }, String(n)));
     box.append(row);
   });
-  box.append(el("p", { class: "widget-note" }, "Votes so far: " + votes));
+  box.append(el("p", { class: "widget-note" }, "People voted so far: " + voters));
+}
+
+function readVote(question) {
+  const v = store("voted:" + question);
+  if (!v) return null;
+  try { const parsed = JSON.parse(v); return Array.isArray(parsed) ? parsed : v; } catch (e) { return v; }
 }
 
 function initPoll(node, preview) {
@@ -118,8 +129,8 @@ function initAsk(node, preview) {
 function initVote(form, preview) {
   const question = form.dataset.question;
   const opens = form.dataset.opens ? Date.parse(form.dataset.opens) : 0;
-  const radios = [...form.querySelectorAll('input[type="radio"]')];
-  const options = radios.map(r => r.value);
+  const boxes = [...form.querySelectorAll('input[name="choice"]')];
+  const options = boxes.map(b => b.value);
   const other = form.querySelector(".other-text");
   const note = form.querySelector(".widget-note");
   const box = form.querySelector(".poll-box");
@@ -127,10 +138,10 @@ function initVote(form, preview) {
   const nameInput = form.querySelector('input[name="name"]');
   if (nameInput && !preview) nameInput.value = store("name") || "";
 
-  const done = choice => {
+  const done = choices => {
     form.querySelectorAll("fieldset, .vote-name, button").forEach(n => (n.hidden = true));
     note.textContent = "Thanks for voting!";
-    showResults(box, question, options, choice).catch(() => {});
+    showResults(box, question, options, choices).catch(() => {});
   };
 
   // Reveal at the opening time (checks every 20 s, so an open page updates by itself)
@@ -149,19 +160,21 @@ function initVote(form, preview) {
     const timer = setInterval(() => { if (reveal()) clearInterval(timer); }, 20000);
   }
 
-  if (!preview && store("voted:" + question)) { done(store("voted:" + question)); return; }
+  if (!preview && readVote(question)) { done(readVote(question)); return; }
 
-  radios.forEach(r => r.addEventListener("change", () => {
-    if (!other) return;
-    other.hidden = !(r.checked && r.value === "Other");
-    other.required = !other.hidden;
-    if (!other.hidden) other.focus();
-  }));
+  const otherBox = boxes.find(b => b.value === "Other");
+  if (otherBox && other) {
+    otherBox.addEventListener("change", () => {
+      other.hidden = !otherBox.checked;
+      other.required = otherBox.checked;
+      if (otherBox.checked) other.focus();
+    });
+  }
 
   form.addEventListener("submit", async ev => {
     ev.preventDefault();
-    const picked = radios.find(r => r.checked);
-    if (!picked) return;
+    const picked = boxes.filter(b => b.checked).map(b => b.value);
+    if (!picked.length) { note.textContent = "Please pick at least one option."; return; }
     const name = nameInput ? nameInput.value.trim() : "";
     if (preview) {
       note.textContent = "Preview - your vote was not sent.";
@@ -171,13 +184,13 @@ function initVote(form, preview) {
     button.disabled = true;
     note.textContent = "Sending...";
     try {
-      await send(question, "poll", picked.value, name);
-      if (picked.value === "Other" && other && other.value.trim()) {
+      await send(question, "poll", picked, name);
+      if (picked.includes("Other") && other && other.value.trim()) {
         await send(question + "-other", "text", other.value.trim(), name);
       }
-      store("voted:" + question, picked.value);
+      store("voted:" + question, JSON.stringify(picked));
       store("name", name);
-      done(picked.value);
+      done(picked);
     } catch (e) {
       button.disabled = false;
       note.textContent = "Could not send your vote. Please try again.";

@@ -58,17 +58,23 @@ export default {
         if (!body) return json(request, { error: "bad json" }, 400);
         const question = String(body.question || "");
         const kind = body.kind === "poll" ? "poll" : body.kind === "text" ? "text" : null;
-        const value = String(body.value || "").trim();
+        // Poll votes may carry several choices: {values: [...]}. They are stored as one row
+        // per choice with the same timestamp + name, so they count as one voter.
+        const raw = kind === "poll" && Array.isArray(body.values) ? body.values : [body.value];
+        const values = [...new Set(raw.map(v => String(v || "").trim()))].filter(Boolean);
         const name = String(body.name || "").trim().slice(0, MAX_NAME);
-        if (!ID_RE.test(question) || !kind || !value || value.length > MAX_VALUE) {
+        if (!ID_RE.test(question) || !kind || !values.length || values.length > 20 ||
+            values.some(v => v.length > MAX_VALUE)) {
           return json(request, { error: "invalid response" }, 400);
         }
         if (OPENS[question] && Date.now() < Date.parse(OPENS[question])) {
           return json(request, { error: "not open yet" }, 403);
         }
-        await env.DB.prepare(
+        const now = new Date().toISOString();
+        const insert = env.DB.prepare(
           "INSERT INTO responses (question, kind, value, name, created_at) VALUES (?, ?, ?, ?, ?)"
-        ).bind(question, kind, value, name, new Date().toISOString()).run();
+        );
+        await env.DB.batch(values.map(v => insert.bind(question, kind, v, name, now)));
         return json(request, { ok: true });
       }
 
@@ -76,7 +82,10 @@ export default {
         const { results } = await env.DB.prepare(
           "SELECT value, COUNT(*) AS count FROM responses WHERE question = ? AND kind = 'poll' GROUP BY value ORDER BY count DESC"
         ).bind(parts[2]).all();
-        return json(request, { question: parts[2], results });
+        const row = await env.DB.prepare(
+          "SELECT COUNT(DISTINCT created_at || '|' || name) AS voters FROM responses WHERE question = ? AND kind = 'poll'"
+        ).bind(parts[2]).first();
+        return json(request, { question: parts[2], results, voters: row ? row.voters : 0 });
       }
 
       if (route === "GET questions") {

@@ -89,12 +89,12 @@ and tell me the results.</pre>
           <input type="text" name="name" maxlength="80" required autocomplete="name">
         </label>
         <fieldset>
-          <legend>Pick one (hover over an option for details)</legend>
-          <label class="choice" data-tip="Workers showing things they used Claude for"><input type="radio" name="choice" value="Show and tell" required> Show and tell</label>
-          <label class="choice" data-tip="Making a public GitHub Page"><input type="radio" name="choice" value="How to deploy a website"> How to deploy a website</label>
-          <label class="choice" data-tip="How AI works"><input type="radio" name="choice" value="AI - behind the scenes"> AI - behind the scenes</label>
-          <label class="choice" data-tip="Deploying, use-cases, coordinating"><input type="radio" name="choice" value="Sub-agents"> Sub-agents</label>
-          <label class="choice" data-tip="Suggest your own topic"><input type="radio" name="choice" value="Other"> Other</label>
+          <legend>Pick one or more (hover over an option for details)</legend>
+          <label class="choice" data-tip="Workers showing things they used Claude for"><input type="checkbox" name="choice" value="Show and tell"> Show and tell</label>
+          <label class="choice" data-tip="Making a public GitHub Page"><input type="checkbox" name="choice" value="How to deploy a website"> How to deploy a website</label>
+          <label class="choice" data-tip="How AI works"><input type="checkbox" name="choice" value="AI - behind the scenes"> AI - behind the scenes</label>
+          <label class="choice" data-tip="Deploying, use-cases, coordinating"><input type="checkbox" name="choice" value="Sub-agents"> Sub-agents</label>
+          <label class="choice" data-tip="Suggest your own topic"><input type="checkbox" name="choice" value="Other"> Other</label>
           <input type="text" name="other" class="other-text" maxlength="300" placeholder="Your topic" aria-label="Your topic" hidden>
         </fieldset>
         <button type="submit" class="send">Vote</button>

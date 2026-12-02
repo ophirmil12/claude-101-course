@@ -135,7 +135,9 @@
       data.responses.filter(r => r.kind === "poll").forEach(r => counts[r.value] = (counts[r.value] || 0) + 1);
       const summary = $("summary");
       summary.replaceChildren();
-      const total = Object.values(counts).reduce((a, b) => a + b, 0);
+      // One voter = one submission (same time + name); a voter may pick several options
+      const voters = new Set(data.responses.filter(r => r.kind === "poll").map(r => r.created_at + "|" + r.name)).size;
+      const total = voters || 1;
       Object.entries(counts).sort((a, b) => b[1] - a[1]).forEach(([v, n]) => {
         const row = el("div", { class: "bar-row" });
         const track = el("div", { class: "bar-track" });
@@ -145,7 +147,9 @@
         row.append(el("div", { class: "bar-label" }, v), track, el("div", { class: "bar-count" }, String(n)));
         summary.append(row);
       });
-      summary.append(el("p", { class: "widget-note" }, `${data.responses.length} answers`));
+      summary.append(el("p", { class: "widget-note" }, voters
+        ? `${voters} people voted (${data.responses.length} choices in total)`
+        : `${data.responses.length} answers`));
 
       const tbody = $("rows");
       tbody.replaceChildren();
