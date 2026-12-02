@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Claude 101 - Responses</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .row input { flex: 1; min-width: 200px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    td.value { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .q-btn { margin: 4px 4px 0 0; }
+    .q-btn.active { border-color: var(--accent); font-weight: 600; }
+    .danger { background: transparent; color: #dc2626; border-color: #dc2626; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap"><div><h1>Responses</h1><p class="subtitle">Private page for the lecturer</p></div></div>
+  </header>
+  <main class="wrap">
+    <section class="lecture">
+      <form id="login" class="row">
+        <input id="key" type="password" placeholder="Admin key" autocomplete="current-password" aria-label="Admin key">
+        <button class="send" type="submit">Open</button>
+      </form>
+      <p id="status" class="widget-note"></p>
+    </section>
+
+    <section class="lecture" id="list" hidden>
+      <div class="row" style="justify-content: space-between">
+        <h2 style="margin:0">Questions</h2>
+        <label class="widget-note"><input type="checkbox" id="auto" checked> Auto-refresh every 5 s</label>
+      </div>
+      <div id="questions"></div>
+    </section>
+
+    <section class="lecture" id="detail" hidden>
+      <div class="row" style="justify-content: space-between">
+        <h2 id="q-title" style="margin:0"></h2>
+        <button class="opt danger" id="clear" type="button">Delete all answers</button>
+      </div>
+      <div id="summary"></div>
+      <table>
+        <thead><tr><th>Time</th><th>Name</th><th>Answer</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const API = "https://claude-101-responses.ophirmil1234.workers.dev/api";
+    let key = "", current = "";
+    try { key = sessionStorage.getItem("adminKey") || ""; } catch (e) {}
+    const $ = id => document.getElementById(id);
+
+    function cell(text, cls) { const td = document.createElement("td"); td.textContent = text; if (cls) td.className = cls; return td; }
+
+    async function api(path, opts = {}) {
+      const res = await fetch(API + path, { ...opts, headers: { "X-Admin-Key": key } });
+      if (res.status === 401) throw new Error("Wrong key");
+      if (!res.ok) throw new Error("Request failed");
+      return res.json();
+    }
+
+    async function loadQuestions() {
+      const data = await api("/questions");
+      $("list").hidden = false;
+      const box = $("questions");
+      box.replaceChildren();
+      if (!data.questions.length) { box.textContent = "No answers yet."; return; }
+      data.questions.forEach(q => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt q-btn" + (q.question === current ? " active" : "");
+        b.textContent = `${q.question} (${q.kind}, ${q.count})`;
+        b.onclick = () => { current = q.question; refresh(); };
+        box.append(b);
+      });
+    }
+
+    async function loadDetail() {
+      if (!current) return;
+      const data = await api("/responses/" + current);
+      $("detail").hidden = false;
+      $("q-title").textContent = current;
+      const counts = {};
+      data.responses.filter(r => r.kind === "poll").forEach(r => counts[r.value] = (counts[r.value] || 0) + 1);
+      $("summary").textContent = Object.keys(counts).length
+        ? "Votes: " + Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([v, n]) => `${v}: ${n}`).join("  |  ")
+        : `${data.responses.length} answers`;
+      const tbody = $("rows");
+      tbody.replaceChildren();
+      data.responses.forEach(r => {
+        const tr = document.createElement("tr");
+        tr.append(cell(new Date(r.created_at).toLocaleString()), cell(r.name || "-"), cell(r.value, "value"));
+        tbody.append(tr);
+      });
+    }
+
+    async function refresh() {
+      try {
+        await loadQuestions();
+        await loadDetail();
+        $("status").textContent = "Updated " + new Date().toLocaleTimeString();
+      } catch (e) {
+        $("status").textContent = e.message;
+      }
+    }
+
+    $("login").onsubmit = ev => {
+      ev.preventDefault();
+      key = $("key").value.trim();
+      try { sessionStorage.setItem("adminKey", key); } catch (e) {}
+      refresh();
+    };
+
+    $("clear").onclick = async () => {
+      if (!current || !confirm(`Delete ALL answers to "${current}"? This cannot be undone.`)) return;
+      await api("/responses/" + current, { method: "DELETE" });
+      current = "";
+      $("detail").hidden = true;
+      refresh();
+    };
+
+    setInterval(() => { if (key && $("auto").checked) refresh(); }, 5000);
+    if (key) { $("key").value = key; refresh(); }
+  </script>
+</body>
+</html>

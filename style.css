@@ -139,6 +139,45 @@ body {
 .cta:hover { filter: brightness(1.1); }
 .toc a.highlight { border-color: var(--accent); color: var(--accent); }
 
+/* Lectures not given yet */
+.lecture.upcoming { border-style: dashed; background: transparent; }
+.lecture.upcoming .num { background: var(--muted); }
+
+/* Polls and text questions */
+.poll, .ask { margin: 16px 0; padding-top: 12px; border-top: 1px solid var(--border); }
+.widget-q { color: var(--text) !important; font-weight: 600; margin-bottom: 8px !important; }
+.widget-note { font-size: 0.85rem; margin: 8px 0 0 !important; }
+.poll-box { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt, .send {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.opt:hover, .send:hover { border-color: var(--accent); }
+.send { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+button:disabled { opacity: 0.6; cursor: default; }
+.poll-box:has(.bar-row) { display: block; }
+.bar-row { display: grid; grid-template-columns: minmax(110px, 1fr) 2fr 32px; gap: 10px; align-items: center; margin: 6px 0; font-size: 0.9rem; }
+.bar-row.mine .bar-label { font-weight: 600; }
+.bar-track { height: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--accent); }
+.bar-count { text-align: right; color: var(--muted); }
+.ask-form { display: grid; gap: 8px; }
+.ask-form input, .ask-form textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.ask-form .send { justify-self: start; }
+
 .lecture h3 { margin: 20px 0 4px; font-size: 1.05rem; }
 
 .prompt {

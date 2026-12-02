@@ -1,0 +1,8 @@
+name = "claude-101-responses"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "claude-101-responses"
+database_id = "961f6572-2310-4f46-bfd5-3f4422d0a9a7"
