@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw
 
 logo_path, out_dir = Path(sys.argv[1]), Path(sys.argv[2])
 S = 2048                      # work large, then downscale (antialiasing)
-CORAL = (217, 119, 87, 255)   # Claude's terracotta/coral
+CORAL = (193, 95, 60, 255)    # #C15F3C terracotta
 
 canvas = Image.new("RGBA", (S, S), (0, 0, 0, 0))
 
