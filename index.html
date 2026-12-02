@@ -47,6 +47,24 @@
       <ul class="materials">
         <li><a href="lectures/l1/L1-Basics.pdf" target="_blank" rel="noopener">Presentation (PDF)</a></li>
       </ul>
+
+      <h3>Hands-on: beam calculator prompt</h3>
+      <p>Open a new chat in Claude Desktop, paste this prompt and press Enter.</p>
+      <div class="prompt">
+        <button type="button" class="copy" data-target="beam-prompt">Copy</button>
+        <pre id="beam-prompt">Task: Build a simple one-page HTML calculator for a simply supported steel beam
+with a uniformly distributed load.
+
+Input fields: span L [m], total load w [kN/m] (including self-weight),
+E [GPa] (default 210), moment of inertia I [cm^4], deflection limit L/n (default n = 250).
+
+Output: max moment [kNm], max shear [kN], max deflection [mm], allowed deflection [mm],
+and a clear green "OK" or red "NOT OK". Show the formula next to each result.
+
+Expectations: SI units, clear labels in English, a clean simple layout.
+Test it with L = 6 m, w = 10 kN/m, E = 210 GPa, I = 8356 cm^4 (IPE 300), L/250
+and tell me the results.</pre>
+      </div>
     </section>
 
     <section id="l2" class="lecture">
@@ -70,5 +88,17 @@
   <footer class="wrap">
     <p>More lectures and materials will be added here as the course goes on.</p>
   </footer>
+
+  <script>
+    document.querySelectorAll('.copy').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = document.getElementById(btn.dataset.target).textContent;
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = 'Copied!';
+          setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+        });
+      });
+    });
+  </script>
 </body>
 </html>
