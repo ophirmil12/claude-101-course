@@ -288,34 +288,70 @@ details.lecture[open] > summary { margin-bottom: 8px; }
 
 .lecture h3 { margin: 20px 0 4px; font-size: 1.05rem; }
 
+/* Collapsible prompt box: title + copy button always visible, text opens with the arrow */
 .prompt {
-  position: relative;
+  margin-top: 16px;
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
 }
+.prompt > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px 10px 14px;
+}
+.prompt > summary::-webkit-details-marker { display: none; }
+.prompt > summary::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(-45deg);
+  transition: transform .2s;
+  flex-shrink: 0;
+}
+.prompt[open] > summary::before { transform: rotate(45deg); }
+.prompt-title { font-weight: 600; color: var(--navy); }
+.prompt[open] > summary { border-bottom: 1px solid var(--border); }
+.prompt .prompt-hint { margin: 12px 16px 0; font-size: 0.9rem; }
 .prompt pre {
   margin: 0;
-  padding: 14px 16px;
-  padding-top: 40px;
+  padding: 12px 16px 16px;
   font-size: 0.85rem;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
 .copy {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  padding: 4px 12px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--card);
-  color: var(--text);
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
   font: inherit;
   font-size: 0.85rem;
+  font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+  transition: filter .15s, transform .1s, background .2s, border-color .2s;
 }
-.copy:hover { border-color: var(--accent); }
+.copy:hover { filter: brightness(1.08); }
+.copy:active { transform: translateY(1px); }
+.copy:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.copy.copied { background: var(--green); border-color: var(--green); }
+@media (max-width: 420px) {
+  .prompt-title { font-size: 0.9rem; }
+  .copy { padding: 6px 10px; }
+}
 
 footer { color: var(--muted); font-size: 0.9rem; padding-bottom: 32px; }
 
