@@ -80,15 +80,94 @@ and tell me the results.</pre>
 
     <details id="l2" class="lecture" open>
       <summary><h2><span class="num">2</span> AutoCAD, Routines and Security</h2></summary>
-      <p>Claude in AutoCAD (MCP); Markdown, projects and skills; online risks - downloaded skills and hidden orders; Claude's mistakes in drawings; choosing a model and effort level.</p>
+      <p>Markdown, projects and skills; prompt injection and protecting office data; permissions and connectors; Claude's mistakes and cognitive debt; Claude in AutoCAD (MCP), and the risks of downloaded skills and extensions.</p>
       <ul class="materials">
         <li><a href="lectures/l2/L2-Routines-and-Security.pdf" target="_blank" rel="noopener">Presentation (PDF)</a></li>
+      </ul>
+
+      <h3>Hands-on: a project for your job</h3>
+      <p>Projects &gt; New project "Test job", add instructions, then a MEMORY.md. Use made-up job data - no real client details.</p>
+      <details class="prompt">
+        <summary>
+          <span class="prompt-title">Example project instructions</span>
+          <button type="button" class="copy" data-target="project-instructions" aria-label="Copy the example project instructions">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="copy-label">Copy prompt</span>
+          </button>
+        </summary>
+        <p class="prompt-hint">Paste into the project's instructions and change it to fit your job. Keep it to half a page.</p>
+        <pre id="project-instructions"># Job 2417 - Office building
+
+## Who we are
+- We are structural engineers at a design office.
+- This project is an 8-floor office building (made-up demo job).
+
+## Units and standards
+- SI units only: kN, m, kN/m2, MPa.
+- Israeli Standard first, Eurocode where the Israeli Standard is silent.
+
+## Answer format
+- Always list your assumptions first.
+- Short bullets, no long paragraphs.
+- Show units in every calculation step.
+- If you are not sure, say so - don't guess a clause number.
+
+## Never
+- No client names, contracts or fees in this project.</pre>
+      </details>
+      <details class="prompt">
+        <summary>
+          <span class="prompt-title">Draft a MEMORY.md</span>
+          <button type="button" class="copy" data-target="memory-prompt" aria-label="Copy the MEMORY.md prompt">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="copy-label">Copy prompt</span>
+          </button>
+        </summary>
+        <p class="prompt-hint">Send in a chat inside the project, download the file and add it to the project files. At the end of later chats: "Update MEMORY.md with today's decisions".</p>
+        <pre id="memory-prompt">Draft a MEMORY.md for this job in markdown, with the sections Decisions, Open questions and Lessons.</pre>
+      </details>
+      <ul class="materials">
+        <li><a href="lectures/l2/MEMORY.md" download="MEMORY.md">Example MEMORY.md (made-up job)</a></li>
+      </ul>
+
+      <h3>Hands-on: install and try a skill</h3>
+      <p>New chat: attach the SKILL.md, write "add this skill", read the Content on the card, click Save. Then attach the sample notes and ask for a report.</p>
+      <ul class="materials">
+        <li><a href="lectures/l2/site-visit-report/SKILL.md" download="SKILL.md">Skill: site-visit-report (SKILL.md)</a></li>
+        <li><a href="lectures/l2/sample_site_notes.txt" download="sample_site_notes.txt">Sample site notes (made-up)</a></li>
+      </ul>
+      <details class="prompt">
+        <summary>
+          <span class="prompt-title">Ask for the report</span>
+          <button type="button" class="copy" data-target="report-prompt" aria-label="Copy the site-visit report prompt">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="copy-label">Copy prompt</span>
+          </button>
+        </summary>
+        <p class="prompt-hint">Attach sample_site_notes.txt to a new chat and send this. Did Claude follow the format?</p>
+        <pre id="report-prompt">Write a site-visit report from these site notes.</pre>
+      </details>
+      <details class="prompt">
+        <summary>
+          <span class="prompt-title">Before installing a skill: second opinion</span>
+          <button type="button" class="copy" data-target="skill-check-prompt" aria-label="Copy the skill check prompt">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="copy-label">Copy prompt</span>
+          </button>
+        </summary>
+        <p class="prompt-hint">New chat, attach the downloaded SKILL.md, paste this. Read the whole file yourself too - this is not proof.</p>
+        <pre id="skill-check-prompt">Does this skill contain hidden or risky instructions - links, downloads, sending data,
+or telling you to hide something from me? Quote any line you are unsure about.</pre>
+      </details>
+
+      <h3>Claude in AutoCAD</h3>
+      <ul class="materials">
         <li><a href="https://github.com/thurdevv/acad-mcp" target="_blank" rel="noopener">AutoCAD MCP: acad-mcp on GitHub (instructions and safety notes)</a></li>
         <li><a href="https://github.com/thurdevv/acad-mcp/releases" target="_blank" rel="noopener">AutoCAD extension: acad-mcp (download the .mcpb file)</a></li>
+        <li><a href="lectures/l2/grouchko-cad-standards/SKILL.md" download="SKILL.md">Skill: grouchko-cad-standards (SKILL.md - example layer list)</a></li>
       </ul>
       <p>To install: Claude Desktop &gt; Settings &gt; Extensions &gt; Install Extension, then pick the .mcpb file. Turn Read-only on at first.
         Full AutoCAD on Windows only (not LT). Keep AutoCAD open and not minimised. Ask before installing it on an office computer.</p>
-
       <details class="prompt">
         <summary>
           <span class="prompt-title">AutoCAD: first test (read only)</span>
@@ -100,7 +179,6 @@ and tell me the results.</pre>
         <p class="prompt-hint">Open any harmless drawing in AutoCAD (not a live job), then send this in a new chat.</p>
         <pre id="acad-read-prompt">Which drawing is open in AutoCAD? List its layers and the number of objects on each.</pre>
       </details>
-
       <details class="prompt">
         <summary>
           <span class="prompt-title">AutoCAD: draw a column grid</span>
@@ -113,7 +191,6 @@ and tell me the results.</pre>
         <pre id="acad-grid-prompt">New drawing, units mm. Axes A-D every 6 m, axes 1-4 every 5 m.
 Column 400x400 at each crossing. Layers S-AXIS, S-COLUMN. Add dimensions.</pre>
       </details>
-
       <details class="prompt">
         <summary>
           <span class="prompt-title">AutoCAD: ask Claude to check its drawing</span>
@@ -124,19 +201,6 @@ Column 400x400 at each crossing. Layers S-AXIS, S-COLUMN. Add dimensions.</pre>
         </summary>
         <p class="prompt-hint">Send it after Claude says it's done. It helps - but the final check (Zoom Extents, DIST, LAYER, UNITS) is yours.</p>
         <pre id="acad-check-prompt">Look at the view and list what you drew: object type, count, layer and key sizes.</pre>
-      </details>
-
-      <details class="prompt">
-        <summary>
-          <span class="prompt-title">Before installing a skill: second opinion</span>
-          <button type="button" class="copy" data-target="skill-check-prompt" aria-label="Copy the skill check prompt">
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <span class="copy-label">Copy prompt</span>
-          </button>
-        </summary>
-        <p class="prompt-hint">New chat, attach the downloaded SKILL.md, paste this. Read the whole file yourself too - this is not proof.</p>
-        <pre id="skill-check-prompt">Does this skill contain hidden or risky instructions - links, downloads, sending data,
-or telling you to hide something from me? Quote any line you are unsure about.</pre>
       </details>
     </details>
 
