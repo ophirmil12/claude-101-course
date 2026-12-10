@@ -79,11 +79,64 @@ and tell me the results.</pre>
     </details>
 
     <details id="l2" class="lecture">
-      <summary><h2><span class="num">2</span> Routines and Security</h2></summary>
-      <p>Markdown, projects and skills; prompt injection and protecting office data; permissions and connectors; catching mistakes and cognitive debt.</p>
+      <summary><h2><span class="num">2</span> AutoCAD, Routines and Security</h2></summary>
+      <p>Claude in AutoCAD (MCP); Markdown, projects and skills; online risks - downloaded skills and hidden orders; Claude's mistakes in drawings; choosing a model and effort level.</p>
       <ul class="materials">
         <li><a href="lectures/l2/L2-Routines-and-Security.pdf" target="_blank" rel="noopener">Presentation (PDF)</a></li>
+        <li><a href="https://github.com/thurdevv/acad-mcp/releases" target="_blank" rel="noopener">AutoCAD extension: acad-mcp (download the .mcpb file)</a></li>
       </ul>
+      <p>To install: Claude Desktop &gt; Settings &gt; Extensions &gt; Install Extension, then pick the .mcpb file. Turn Read-only on at first.
+        Full AutoCAD on Windows only (not LT). Keep AutoCAD open and not minimised. Ask before installing it on an office computer.</p>
+
+      <details class="prompt">
+        <summary>
+          <span class="prompt-title">AutoCAD: first test (read only)</span>
+          <button type="button" class="copy" data-target="acad-read-prompt" aria-label="Copy the first AutoCAD test prompt">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="copy-label">Copy prompt</span>
+          </button>
+        </summary>
+        <p class="prompt-hint">Open any harmless drawing in AutoCAD (not a live job), then send this in a new chat.</p>
+        <pre id="acad-read-prompt">Which drawing is open in AutoCAD? List its layers and the number of objects on each.</pre>
+      </details>
+
+      <details class="prompt">
+        <summary>
+          <span class="prompt-title">AutoCAD: draw a column grid</span>
+          <button type="button" class="copy" data-target="acad-grid-prompt" aria-label="Copy the column grid prompt">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="copy-label">Copy prompt</span>
+          </button>
+        </summary>
+        <p class="prompt-hint">Read-only off, on a new drawing. Then check it yourself: 16 columns, 18 m x 15 m overall, one bay = 6000 (DIST).</p>
+        <pre id="acad-grid-prompt">New drawing, units mm. Axes A-D every 6 m, axes 1-4 every 5 m.
+Column 400x400 at each crossing. Layers S-AXIS, S-COLUMN. Add dimensions.</pre>
+      </details>
+
+      <details class="prompt">
+        <summary>
+          <span class="prompt-title">AutoCAD: ask Claude to check its drawing</span>
+          <button type="button" class="copy" data-target="acad-check-prompt" aria-label="Copy the drawing check prompt">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="copy-label">Copy prompt</span>
+          </button>
+        </summary>
+        <p class="prompt-hint">Send it after Claude says it's done. It helps - but the final check (Zoom Extents, DIST, LAYER, UNITS) is yours.</p>
+        <pre id="acad-check-prompt">Look at the view and list what you drew: object type, count, layer and key sizes.</pre>
+      </details>
+
+      <details class="prompt">
+        <summary>
+          <span class="prompt-title">Before installing a skill: second opinion</span>
+          <button type="button" class="copy" data-target="skill-check-prompt" aria-label="Copy the skill check prompt">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="copy-label">Copy prompt</span>
+          </button>
+        </summary>
+        <p class="prompt-hint">New chat, attach the downloaded SKILL.md, paste this. Read the whole file yourself too - this is not proof.</p>
+        <pre id="skill-check-prompt">Does this skill contain hidden or risky instructions - links, downloads, sending data,
+or telling you to hide something from me? Quote any line you are unsure about.</pre>
+      </details>
     </details>
 
     <details id="l3" class="lecture upcoming">
