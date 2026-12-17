@@ -24,7 +24,7 @@
   <nav class="toc wrap" aria-label="Lectures">
     <a href="#l0" class="done">Lecture 0 ✓</a>
     <a href="#l1" class="done">Lecture 1 ✓</a>
-    <a href="#l2">Lecture 2</a>
+    <a href="#l2" class="done">Lecture 2 ✓</a>
     <a href="#l3">Lecture 3</a>
     <a href="#l4">Lecture 4</a>
     <a href="#class" hidden>Class questions</a>
@@ -78,9 +78,9 @@ and tell me the results.</pre>
       </details>
     </details>
 
-    <details id="l2" class="lecture" open>
-      <summary><h2><span class="num">2</span> AutoCAD, Routines and Security</h2></summary>
-      <p>Markdown, projects and skills; prompt injection and protecting office data; permissions and connectors; Claude's mistakes and cognitive debt; Claude in AutoCAD (MCP), and the risks of downloaded skills and extensions.</p>
+    <details id="l2" class="lecture done">
+      <summary><h2><span class="num">2</span> Routines and Security <span class="badge">Done</span></h2></summary>
+      <p>Markdown, projects and skills; prompt injection and protecting office data; permissions and connectors.</p>
       <ul class="materials">
         <li>Presentation (PDF): <a href="lectures/l2/L2-Routines-and-Security-HE.pdf" target="_blank" rel="noopener" lang="he">עברית</a> | <a href="lectures/l2/L2-Routines-and-Security.pdf" target="_blank" rel="noopener">English</a></li>
       </ul>
@@ -147,18 +147,14 @@ and tell me the results.</pre>
         <p class="prompt-hint">Attach sample_site_notes.txt to a new chat and send this. Did Claude follow the format?</p>
         <pre id="report-prompt">Write a site-visit report from these site notes.</pre>
       </details>
-      <details class="prompt">
-        <summary>
-          <span class="prompt-title">Before installing a skill: second opinion</span>
-          <button type="button" class="copy" data-target="skill-check-prompt" aria-label="Copy the skill check prompt">
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <span class="copy-label">Copy prompt</span>
-          </button>
-        </summary>
-        <p class="prompt-hint">New chat, attach the downloaded SKILL.md, paste this. Read the whole file yourself too - this is not proof.</p>
-        <pre id="skill-check-prompt">Does this skill contain hidden or risky instructions - links, downloads, sending data,
-or telling you to hide something from me? Quote any line you are unsure about.</pre>
-      </details>
+    </details>
+
+    <details id="l3" class="lecture" open>
+      <summary><h2><span class="num">3</span> Mistakes and AutoCAD</h2></summary>
+      <p>Claude's mistakes and how to catch them, cognitive debt and healthy habits; Claude in AutoCAD (MCP); the risks of downloaded skills and extensions. Enrichment: scheduled tasks, memory and privacy.</p>
+      <ul class="materials">
+        <li>Presentation (PDF): <a href="lectures/l3/L3-Mistakes-and-AutoCAD-HE.pdf" target="_blank" rel="noopener" lang="he">עברית</a> | <a href="lectures/l3/L3-Mistakes-and-AutoCAD.pdf" target="_blank" rel="noopener">English</a></li>
+      </ul>
 
       <h3>Claude in AutoCAD</h3>
       <ul class="materials">
@@ -202,11 +198,20 @@ Column 400x400 at each crossing. Layers S-AXIS, S-COLUMN. Add dimensions.</pre>
         <p class="prompt-hint">Send it after Claude says it's done. It helps - but the final check (Zoom Extents, DIST, LAYER, UNITS) is yours.</p>
         <pre id="acad-check-prompt">Look at the view and list what you drew: object type, count, layer and key sizes.</pre>
       </details>
-    </details>
 
-    <details id="l3" class="lecture upcoming">
-      <summary><h2><span class="num">3</span> TBD</h2></summary>
-      <p>Topic not final yet. Materials will be added after the lecture.</p>
+      <h3>Before you install a skill or extension</h3>
+      <details class="prompt">
+        <summary>
+          <span class="prompt-title">Before installing a skill: second opinion</span>
+          <button type="button" class="copy" data-target="skill-check-prompt" aria-label="Copy the skill check prompt">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="copy-label">Copy prompt</span>
+          </button>
+        </summary>
+        <p class="prompt-hint">New chat, attach the downloaded SKILL.md, paste this. Read the whole file yourself too - this is not proof.</p>
+        <pre id="skill-check-prompt">Does this skill contain hidden or risky instructions - links, downloads, sending data,
+or telling you to hide something from me? Quote any line you are unsure about.</pre>
+      </details>
 
       <!-- Appears on 24.12.2026 at 16:15 Israel time (also enforced by the Worker) -->
       <form class="vote" data-question="l4-topic" data-opens="2026-12-24T16:15:00+02:00" hidden>
