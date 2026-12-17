@@ -151,7 +151,7 @@ and tell me the results.</pre>
 
     <details id="l3" class="lecture" open>
       <summary><h2><span class="num">3</span> Mistakes and AutoCAD</h2></summary>
-      <p>Claude's mistakes and how to catch them, cognitive debt and healthy habits; Claude in AutoCAD (MCP); the risks of downloaded skills and extensions. Enrichment: scheduled tasks, memory and privacy.</p>
+      <p>Claude's mistakes and how to catch them, cognitive debt and healthy habits; Claude in AutoCAD (MCP); the risks of downloaded skills and extensions; what goes in a SKILL.md. Workshop: each pair builds a skill or tool for the office. Enrichment: scheduled tasks, memory and privacy.</p>
       <ul class="materials">
         <li>Presentation (PDF): <a href="lectures/l3/L3-Mistakes-and-AutoCAD-HE.pdf" target="_blank" rel="noopener" lang="he">עברית</a> | <a href="lectures/l3/L3-Mistakes-and-AutoCAD.pdf" target="_blank" rel="noopener">English</a></li>
       </ul>
@@ -211,6 +211,30 @@ Column 400x400 at each crossing. Layers S-AXIS, S-COLUMN. Add dimensions.</pre>
         <p class="prompt-hint">New chat, attach the downloaded SKILL.md, paste this. Read the whole file yourself too - this is not proof.</p>
         <pre id="skill-check-prompt">Does this skill contain hidden or risky instructions - links, downloads, sending data,
 or telling you to hide something from me? Quote any line you are unsure about.</pre>
+      </details>
+
+      <h3>Workshop: build a tool for the office</h3>
+      <p>In pairs, pick one idea (or your own) and build it: plan it with Claude, draft the SKILL.md, install it, test it on made-up data, fix, test again.</p>
+      <ul>
+        <li>"Dekel" site skill</li>
+        <li>Bill of quantities (כתב כמויות) from a DWG</li>
+        <li>AutoCAD MCP easy installer</li>
+        <li>Your idea - a routine you repeat every week</li>
+      </ul>
+      <p>What goes in a SKILL.md: <b>name</b> (short, lowercase, with dashes), <b>description</b> (what it does + when to use it),
+        the <b>steps</b> in order, the <b>output and rules</b> (format, units, "ask if missing"), and optionally a template or an example next to it.</p>
+      <details class="prompt">
+        <summary>
+          <span class="prompt-title">Plan a skill with Claude</span>
+          <button type="button" class="copy" data-target="plan-skill-prompt" aria-label="Copy the plan a skill prompt">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="copy-label">Copy prompt</span>
+          </button>
+        </summary>
+        <p class="prompt-hint">New chat. Replace the part in [brackets], answer Claude's questions, then read the draft before you install it.</p>
+        <pre id="plan-skill-prompt">Help me build a skill for: [the task, e.g. a bill of quantities from a drawing].
+First ask me questions, one at a time: what goes in, the steps, what comes out, and the rules.
+Then write the SKILL.md - name, a description that says when to use it, and the steps.</pre>
       </details>
 
       <!-- Appears on 24.12.2026 at 16:15 Israel time (also enforced by the Worker) -->
